@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chemistry: Periodic Table Elements</title>
+<style>
+:root{--bg:#0e1320;--panel:#172036;--panel2:#1d2845;--line:#2c3a5e;--text:#e9eef9;--mute:#9fb0d0;--good:#2ecc71;--bad:#ff5d6c;--accent:#4aa3ff;--warn:#ffd166}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;line-height:1.55;font-size:16px}
+header.top{padding:18px 16px 8px;max-width:1000px;margin:0 auto}
+header.top h1{margin:0 0 2px;font-size:1.5rem}
+header.top p{margin:0;color:var(--mute);font-size:.92rem}
+nav.main{position:sticky;top:0;z-index:20;background:rgba(14,19,32,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav.main .in{max-width:1000px;margin:0 auto;display:flex;gap:6px;padding:8px 12px;overflow-x:auto}
+nav.main button{flex:0 0 auto;background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:.92rem;cursor:pointer;white-space:nowrap}
+nav.main button.on{background:var(--accent);color:#06101f;border-color:var(--accent);font-weight:700}
+main{max-width:1000px;margin:0 auto;padding:14px 16px 80px}
+h2{margin:.2em 0 .3em;font-size:1.35rem}h3{margin:.1em 0 .4em;font-size:1.15rem}h4{margin:1em 0 .3em;font-size:1rem;color:var(--mute)}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 14px}
+.pill{border:2px solid var(--c);color:var(--text);background:transparent;border-radius:12px;padding:8px 12px;cursor:pointer;font-size:.9rem;text-align:left;max-width:100%}
+.pill.on{background:var(--c);color:#06101f;font-weight:700}
+.sec-head{border-left:6px solid var(--c);padding:6px 12px;margin-bottom:12px;background:var(--panel);border-radius:0 10px 10px 0}
+.tag{font-size:.8rem;color:var(--mute)}
+.lesson{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:14px 0}
+.lbody p,.lbody li{margin:.4em 0}
+.box{background:var(--panel2);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:10px;padding:10px 12px;margin:10px 0}
+.note{color:var(--mute);font-size:.9rem}
+.tw{overflow-x:auto;margin:10px 0}
+table.tbl{border-collapse:collapse;width:100%;min-width:420px;font-size:.92rem}
+table.tbl th,table.tbl td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+table.tbl th{background:var(--panel2)}
+figure.fig{display:inline-block;vertical-align:top;width:min(100%,290px);margin:8px 6px 8px 0;background:#fff;color:#111;border-radius:10px;padding:6px}
+figure.fig.wide{width:min(100%,480px)}
+figure.fig figcaption{font-size:.8rem;text-align:center;color:#333;padding-top:2px}
+.qfig{background:#fff;border-radius:10px;padding:6px;margin:8px 0;max-width:520px}
+.qfig svg,.qfig img{display:block;width:100%;height:auto;max-width:480px;margin:0 auto}
+.checks{border-top:1px dashed var(--line);margin-top:12px;padding-top:6px}
+.q{margin:12px 0;padding:10px 12px;background:var(--panel2);border-radius:10px;border:1px solid var(--line)}
+.qt{font-weight:600;margin-bottom:6px}
+.opts{display:grid;gap:6px}
+.opt{width:100%;text-align:left;background:var(--panel);color:var(--text);border:2px solid var(--line);border-radius:10px;padding:9px 11px;font-size:.95rem;cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt.sel{border-color:var(--accent);background:#1d3a66}
+.opt.right{border-color:var(--good);background:#12351f}
+.opt.wrong{border-color:var(--bad);background:#3a1620}
+.opt:disabled{cursor:default;color:var(--text);opacity:1}
+.why{display:none;margin-top:8px;font-size:.92rem;color:#dfe8fb}.why.show{display:block}
+.btn{background:var(--accent);color:#06101f;border:0;border-radius:10px;padding:9px 14px;font-weight:700;cursor:pointer;font-size:.95rem}
+.btn.alt{background:var(--panel2);color:var(--text);border:1px solid var(--line);font-weight:600}
+.btn:disabled{opacity:.4;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+.score{margin-top:8px;font-weight:700}
+details{background:var(--panel);border:1px solid var(--line);border-radius:12px;margin:10px 0;padding:8px 12px}
+details summary{cursor:pointer;font-weight:700}
+details[open] summary{margin-bottom:6px}
+.chk{margin:.4em 0 .4em 1.2em;padding:0;list-style:'☐  '}
+.termgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:8px}
+.termgrid details{margin:0}
+.stage{display:flex;justify-content:center}
+.card{width:100%;max-width:640px;min-height:260px;background:var(--panel);border:2px solid var(--line);border-radius:18px;padding:18px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;cursor:pointer;user-select:none}
+.card.back{background:#1b2c4d;border-color:var(--accent)}
+.card .big{font-size:1.8rem;font-weight:800}
+.card .sub{margin-top:8px;color:var(--mute);font-size:.85rem}
+.card ul{text-align:left;margin:.5em 0 0;padding-left:1.2em;font-size:.95rem}
+.card .qfig{max-width:420px;width:100%}
+.card .def{font-size:1.1rem}
+select,.chip{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:.92rem}
+.chip{cursor:pointer}.chip.on{background:var(--accent);color:#06101f;font-weight:700;border-color:var(--accent)}
+.pt{display:grid;grid-template-columns:repeat(18,minmax(0,1fr));gap:2px;margin:10px 0}
+.cell{aspect-ratio:1/1.05;border-radius:4px;border:1px solid rgba(0,0,0,.35);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:clamp(.5rem,1.6vw,.85rem);font-weight:700;cursor:pointer;color:#0b1220;padding:0;line-height:1}
+.cell small{font-size:.55em;font-weight:500;opacity:.75}
+.cell.dim{opacity:.22}.cell.sel{outline:3px solid #fff}
+.cell.ph{background:transparent;border:1px dashed var(--line);cursor:default;color:var(--mute);font-weight:500}
+.cell.gap{visibility:hidden}
+.legend{display:flex;flex-wrap:wrap;gap:6px 12px;margin:6px 0;font-size:.82rem}
+.legend span i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+.info{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-height:60px}
+.resbar{height:12px;background:var(--panel2);border-radius:99px;overflow:hidden;margin:4px 0 8px}.resbar i{display:block;height:100%;background:var(--good)}
+.flow{margin:12px 0;font-size:.85rem}
+.flow .fr{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.flow .fb{background:#fff;color:#111;border:2px solid #333;border-radius:8px;padding:6px 8px;flex:1 1 150px;max-width:300px;text-align:center}
+.flow .fb b{display:block;font-size:.95rem;border-bottom:1px solid #999;margin-bottom:3px}
+.flow .ar{text-align:center;color:var(--mute);line-height:1.1;margin:2px 0}
+.flow .cols{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.flow .col{display:flex;flex-direction:column;align-items:stretch}
+.flow .fb.m{background:#fff6d6}.flow .fb.p{background:#dff6e6}.flow .fb.t{background:#d9e8ff}
+@media (max-width:620px){.flow .cols{grid-template-columns:1fr}}
+.foot{margin-top:30px;color:var(--mute);font-size:.82rem;text-align:center}
+.elgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:4px 14px;margin:8px 0}
+.elgrid div{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:3px 0;font-size:.9rem}
+.elgrid b{min-width:2.2em}
+</style>
+</head>
+<body>
+<header class="top"><h1>Chemistry · Periodic Table Elements</h1><p>The 46 class elements: symbols &amp; types (metal, transition metal, semimetal, nonmetal) · flashcards and practice tests</p></header>
+<nav class="main"><div class="in" id="nav"></div></nav>
+<main id="app"></main>
+<script type="application/json" id="gdata">{"elements": [{"n": "aluminum", "s": "Al", "t": "M", "tw": "Metal", "fam": "", "dia": ""}, {"n": "antimony", "s": "Sb", "t": "SM", "tw": "Semimetal (metalloid)", "fam": "", "dia": ""}, {"n": "argon", "s": "Ar", "t": "NM", "tw": "Nonmetal", "fam": "Noble gas (Group 8A)", "dia": ""}, {"n": "arsenic", "s": "As", "t": "SM", "tw": "Semimetal (metalloid)", "fam": "", "dia": ""}, {"n": "barium", "s": "Ba", "t": "M", "tw": "Metal", "fam": "Alkaline earth metal (Group 2A)", "dia": ""}, {"n": "beryllium", "s": "Be", "t": "M", "tw": "Metal", "fam": "Alkaline earth metal (Group 2A)", "dia": ""}, {"n": "boron", "s": "B", "t": "SM", "tw": "Semimetal (metalloid)", "fam": "", "dia": ""}, {"n": "bromine", "s": "Br", "t": "NM", "tw": "Nonmetal", "fam": "Halogen (Group 7A)", "dia": "Br₂"}, {"n": "calcium", "s": "Ca", "t": "M", "tw": "Metal", "fam": "Alkaline earth metal (Group 2A)", "dia": ""}, {"n": "carbon", "s": "C", "t": "NM", "tw": "Nonmetal", "fam": "", "dia": ""}, {"n": "cesium", "s": "Cs", "t": "M", "tw": "Metal", "fam": "Alkali metal (Group 1A)", "dia": ""}, {"n": "chlorine", "s": "Cl", "t": "NM", "tw": "Nonmetal", "fam": "Halogen (Group 7A)", "dia": "Cl₂"}, {"n": "chromium", "s": "Cr", "t": "TM", "tw": "Transition metal", "fam": "", "dia": ""}, {"n": "cobalt", "s": "Co", "t": "TM", "tw": "Transition metal", "fam": "", "dia": ""}, {"n": "copper", "s": "Cu", "t": "TM", "tw": "Transition metal", "fam": "", "dia": ""}, {"n": "fluorine", "s": "F", "t": "NM", "tw": "Nonmetal", "fam": "Halogen (Group 7A)", "dia": "F₂"}, {"n": "gold", "s": "Au", "t": "TM", "tw": "Transition metal", "fam": "", "dia": ""}, {"n": "helium", "s": "He", "t": "NM", "tw": "Nonmetal", "fam": "Noble gas (Group 8A)", "dia": ""}, {"n": "hydrogen", "s": "H", "t": "NM", "tw": "Nonmetal", "fam": "Group 1A, but a nonmetal", "dia": "H₂"}, {"n": "iodine", "s": "I", "t": "NM", "tw": "Nonmetal", "fam": "Halogen (Group 7A)", "dia": "I₂"}, {"n": "iron", "s": "Fe", "t": "TM", "tw": "Transition metal", "fam": "", "dia": ""}, {"n": "krypton", "s": "Kr", "t": "NM", "tw": "Nonmetal", "fam": "Noble gas (Group 8A)", "dia": ""}, {"n": "lead", "s": "Pb", "t": "M", "tw": "Metal", "fam": "", "dia": ""}, {"n": "lithium", "s": "Li", "t": "M", "tw": "Metal", "fam": "Alkali metal (Group 1A)", "dia": ""}, {"n": "magnesium", "s": "Mg", "t": "M", "tw": "Metal", "fam": "Alkaline earth metal (Group 2A)", "dia": ""}, {"n": "manganese", "s": "Mn", "t": "TM", "tw": "Transition metal", "fam": "", "dia": ""}, {"n": "mercury", "s": "Hg", "t": "TM", "tw": "Transition metal", "fam": "", "dia": ""}, {"n": "neon", "s": "Ne", "t": "NM", "tw": "Nonmetal", "fam": "Noble gas (Group 8A)", "dia": ""}, {"n": "nickel", "s": "Ni", "t": "TM", "tw": "Transition metal", "fam": "", "dia": ""}, {"n": "nitrogen", "s": "N", "t": "NM", "tw": "Nonmetal", "fam": "", "dia": "N₂"}, {"n": "oxygen", "s": "O", "t": "NM", "tw": "Nonmetal", "fam": "", "dia": "O₂"}, {"n": "palladium", "s": "Pd", "t": "TM", "tw": "Transition metal", "fam": "", "dia": ""}, {"n": "phosphorus", "s": "P", "t": "NM", "tw": "Nonmetal", "fam": "", "dia": ""}, {"n": "platinum", "s": "Pt", "t": "TM", "tw": "Transition metal", "fam": "", "dia": ""}, {"n": "potassium", "s": "K", "t": "M", "tw": "Metal", "fam": "Alkali metal (Group 1A)", "dia": ""}, {"n": "radon", "s": "Rn", "t": "NM", "tw": "Nonmetal", "fam": "Noble gas (Group 8A)", "dia": ""}, {"n": "silicon", "s": "Si", "t": "SM", "tw": "Semimetal (metalloid)", "fam": "", "dia": ""}, {"n": "silver", "s": "Ag", "t": "TM", "tw": "Transition metal", "fam": "", "dia": ""}, {"n": "sodium", "s": "Na", "t": "M", "tw": "Metal", "fam": "Alkali metal (Group 1A)", "dia": ""}, {"n": "strontium", "s": "Sr", "t": "M", "tw": "Metal", "fam": "Alkaline earth metal (Group 2A)", "dia": ""}, {"n": "sulfur", "s": "S", "t": "NM", "tw": "Nonmetal", "fam": "", "dia": ""}, {"n": "tin", "s": "Sn", "t": "M", "tw": "Metal", "fam": "", "dia": ""}, {"n": "titanium", "s": "Ti", "t": "TM", "tw": "Transition metal", "fam": "", "dia": ""}, {"n": "uranium", "s": "U", "t": "M", "tw": "Metal", "fam": "Inner transition metal", "dia": ""}, {"n": "xenon", "s": "Xe", "t": "NM", "tw": "Nonmetal", "fam": "Noble gas (Group 8A)", "dia": ""}, {"n": "zinc", "s": "Zn", "t": "TM", "tw": "Transition metal", "fam": "", "dia": ""}], "sections": [{"id": "M", "num": 1, "title": "Metals (M)", "color": "#ffe08a"}, {"id": "TM", "num": 2, "title": "Transition metals (TM)", "color": "#fff176"}, {"id": "SM", "num": 3, "title": "Semimetals (SM)", "color": "#b39ddb"}, {"id": "NM", "num": 4, "title": "Nonmetals (NM)", "color": "#ff9fb4"}], "tests": [[{"q": "Which element has the symbol <b>Ne<\/b>?", "o": ["zinc", "sodium", "nitrogen", "neon"], "a": 3, "w": "Neon has the symbol Ne.", "sec": "NM"}, {"q": "What type of element is <b>sulfur (S)<\/b>?", "o": ["Metal", "Transition metal", "Semimetal (metalloid)", "Nonmetal"], "a": 3, "w": "Sulfur (S) is a nonmetal.", "sec": "NM"}, {"q": "Which of these elements is a <b>metal<\/b>? (not a transition metal)", "o": ["chlorine", "lead", "antimony", "argon"], "a": 1, "w": "Lead (Pb) is a metal.", "sec": "M"}, {"q": "What is the symbol for <b>beryllium<\/b>?", "o": ["B", "He", "Ba", "Be"], "a": 3, "w": "Beryllium has the symbol Be.", "sec": "M"}, {"q": "Which of these elements is a <b>metal<\/b>? (not a transition metal)", "o": ["carbon", "iodine", "sodium", "arsenic"], "a": 2, "w": "Sodium (Na) is a metal. Family: alkali metal (Group 1A).", "sec": "M"}, {"q": "What is the symbol for <b>silicon<\/b>?", "o": ["Rn", "Si", "Na", "Sn"], "a": 1, "w": "Silicon has the symbol Si.", "sec": "SM"}, {"q": "What type of element is <b>oxygen (O)<\/b>?", "o": ["Metal", "Transition metal", "Semimetal (metalloid)", "Nonmetal"], "a": 3, "w": "Oxygen (O) is a nonmetal. It exists as a diatomic molecule, O₂.", "sec": "NM"}, {"q": "Which element has the symbol <b>He<\/b>?", "o": ["hydrogen", "mercury", "strontium", "helium"], "a": 3, "w": "Helium has the symbol He.", "sec": "NM"}, {"q": "What is the symbol for <b>arsenic<\/b>?", "o": ["S", "Ar", "As", "Au"], "a": 2, "w": "Arsenic has the symbol As.", "sec": "SM"}, {"q": "Which of these elements is a <b>transition metal<\/b>?", "o": ["potassium", "zinc", "silicon", "argon"], "a": 1, "w": "Zinc (Zn) is a transition metal.", "sec": "TM"}, {"q": "What type of element is <b>calcium (Ca)<\/b>?", "o": ["Metal", "Transition metal", "Semimetal (metalloid)", "Nonmetal"], "a": 0, "w": "Calcium (Ca) is a metal. Family: alkaline earth metal (Group 2A).", "sec": "M"}, {"q": "Which element has the symbol <b>K<\/b>?", "o": ["platinum", "sulfur", "potassium", "krypton"], "a": 2, "w": "Potassium has the symbol K. The symbol comes from its Latin name, kalium.", "sec": "M"}, {"q": "Which element has the symbol <b>B<\/b>?", "o": ["boron", "bromine", "hydrogen", "barium"], "a": 0, "w": "Boron has the symbol B.", "sec": "SM"}, {"q": "Which element has the symbol <b>Ag<\/b>?", "o": ["silver", "gold", "cesium", "strontium"], "a": 0, "w": "Silver has the symbol Ag. The symbol comes from its Latin name, argentum.", "sec": "TM"}, {"q": "What is the symbol for <b>chromium<\/b>?", "o": ["Cl", "Ca", "B", "Cr"], "a": 3, "w": "Chromium has the symbol Cr.", "sec": "TM"}, {"q": "What type of element is <b>chlorine (Cl)<\/b>?", "o": ["Metal", "Transition metal", "Semimetal (metalloid)", "Nonmetal"], "a": 3, "w": "Chlorine (Cl) is a nonmetal. Family: halogen (Group 7A). It exists as a diatomic molecule, Cl₂.", "sec": "NM"}, {"q": "What is the symbol for <b>cobalt<\/b>?", "o": ["Co", "Ca", "Cs", "Ar"], "a": 0, "w": "Cobalt has the symbol Co.", "sec": "TM"}, {"q": "Which of these elements is a <b>transition metal<\/b>?", "o": ["sodium", "silicon", "nickel", "chlorine"], "a": 2, "w": "Nickel (Ni) is a transition metal.", "sec": "TM"}, {"q": "What type of element is <b>magnesium (Mg)<\/b>?", "o": ["Metal", "Transition metal", "Semimetal (metalloid)", "Nonmetal"], "a": 0, "w": "Magnesium (Mg) is a metal. Family: alkaline earth metal (Group 2A).", "sec": "M"}, {"q": "Which of these elements is a <b>transition metal<\/b>?", "o": ["boron", "iodine", "palladium", "barium"], "a": 2, "w": "Palladium (Pd) is a transition metal.", "sec": "TM"}], [{"q": "What type of element is <b>tin (Sn)<\/b>?", "o": ["Metal", "Transition metal", "Semimetal (metalloid)", "Nonmetal"], "a": 0, "w": "Tin (Sn) is a metal.", "sec": "M"}, {"q": "Which of these elements is a <b>nonmetal<\/b>?", "o": ["arsenic", "argon", "platinum", "sodium"], "a": 1, "w": "Argon (Ar) is a nonmetal. Family: noble gas (Group 8A).", "sec": "NM"}, {"q": "Which of these elements is a <b>metal<\/b>? (not a transition metal)", "o": ["silicon", "xenon", "barium", "helium"], "a": 2, "w": "Barium (Ba) is a metal. Family: alkaline earth metal (Group 2A).", "sec": "M"}, {"q": "Which element has the symbol <b>Co<\/b>?", "o": ["cobalt", "chromium", "calcium", "iodine"], "a": 0, "w": "Cobalt has the symbol Co.", "sec": "TM"}, {"q": "What is the symbol for <b>lead<\/b>?", "o": ["I", "Li", "Pt", "Pb"], "a": 3, "w": "Lead has the symbol Pb. The symbol comes from its Latin name, plumbum.", "sec": "M"}, {"q": "What is the symbol for <b>mercury<\/b>?", "o": ["He", "As", "Mg", "Hg"], "a": 3, "w": "Mercury has the symbol Hg. The symbol comes from its Latin name, hydrargyrum.", "sec": "TM"}, {"q": "Which of these elements is a <b>semimetal (metalloid)<\/b>?", "o": ["antimony", "bromine", "lead", "zinc"], "a": 0, "w": "Antimony (Sb) is a semimetal (metalloid).", "sec": "SM"}, {"q": "Which element has the symbol <b>C<\/b>?", "o": ["copper", "carbon", "chromium", "phosphorus"], "a": 1, "w": "Carbon has the symbol C.", "sec": "NM"}, {"q": "What is the symbol for <b>copper<\/b>?", "o": ["Co", "Cu", "Cl", "Xe"], "a": 1, "w": "Copper has the symbol Cu. The symbol comes from its Latin name, cuprum.", "sec": "TM"}, {"q": "Which of these elements is a <b>nonmetal<\/b>?", "o": ["nitrogen", "strontium", "silicon", "chromium"], "a": 0, "w": "Nitrogen (N) is a nonmetal. It exists as a diatomic molecule, N₂.", "sec": "NM"}, {"q": "Which element has the symbol <b>F<\/b>?", "o": ["iron", "fluorine", "sulfur", "silver"], "a": 1, "w": "Fluorine has the symbol F.", "sec": "NM"}, {"q": "Which element has the symbol <b>Mn<\/b>?", "o": ["mercury", "chlorine", "magnesium", "manganese"], "a": 3, "w": "Manganese has the symbol Mn.", "sec": "TM"}, {"q": "What is the symbol for <b>uranium<\/b>?", "o": ["Cs", "Cr", "Ti", "U"], "a": 3, "w": "Uranium has the symbol U.", "sec": "M"}, {"q": "What is the symbol for <b>titanium<\/b>?", "o": ["Sn", "Ti", "S", "Sr"], "a": 1, "w": "Titanium has the symbol Ti.", "sec": "TM"}, {"q": "What type of element is <b>lithium (Li)<\/b>?", "o": ["Metal", "Transition metal", "Semimetal (metalloid)", "Nonmetal"], "a": 0, "w": "Lithium (Li) is a metal. Family: alkali metal (Group 1A).", "sec": "M"}, {"q": "What type of element is <b>silicon (Si)<\/b>?", "o": ["Metal", "Transition metal", "Semimetal (metalloid)", "Nonmetal"], "a": 2, "w": "Silicon (Si) is a semimetal (metalloid).", "sec": "SM"}, {"q": "What type of element is <b>strontium (Sr)<\/b>?", "o": ["Metal", "Transition metal", "Semimetal (metalloid)", "Nonmetal"], "a": 0, "w": "Strontium (Sr) is a metal. Family: alkaline earth metal (Group 2A).", "sec": "M"}, {"q": "Which of these elements is a <b>nonmetal<\/b>?", "o": ["manganese", "krypton", "lead", "silicon"], "a": 1, "w": "Krypton (Kr) is a nonmetal. Family: noble gas (Group 8A).", "sec": "NM"}, {"q": "What type of element is <b>bromine (Br)<\/b>?", "o": ["Metal", "Transition metal", "Semimetal (metalloid)", "Nonmetal"], "a": 3, "w": "Bromine (Br) is a nonmetal. Family: halogen (Group 7A). It exists as a diatomic molecule, Br₂.", "sec": "NM"}, {"q": "Which element has the symbol <b>Pt<\/b>?", "o": ["silver", "palladium", "platinum", "phosphorus"], "a": 2, "w": "Platinum has the symbol Pt.", "sec": "TM"}], [{"q": "Which element has the symbol <b>P<\/b>?", "o": ["phosphorus", "lead", "platinum", "xenon"], "a": 0, "w": "Phosphorus has the symbol P.", "sec": "NM"}, {"q": "What is the symbol for <b>radon<\/b>?", "o": ["P", "Na", "Rn", "O"], "a": 2, "w": "Radon has the symbol Rn.", "sec": "NM"}, {"q": "Which of these elements is a <b>metal<\/b>? (not a transition metal)", "o": ["aluminum", "phosphorus", "krypton", "antimony"], "a": 0, "w": "Aluminum (Al) is a metal.", "sec": "M"}, {"q": "What is the symbol for <b>iodine<\/b>?", "o": ["Si", "I", "Fe", "Ne"], "a": 1, "w": "Iodine has the symbol I.", "sec": "NM"}, {"q": "What type of element is <b>manganese (Mn)<\/b>?", "o": ["Metal", "Transition metal", "Semimetal (metalloid)", "Nonmetal"], "a": 1, "w": "Manganese (Mn) is a transition metal.", "sec": "TM"}, {"q": "Which element has the symbol <b>Sb<\/b>?", "o": ["aluminum", "boron", "silicon", "antimony"], "a": 3, "w": "Antimony has the symbol Sb.", "sec": "SM"}, {"q": "What is the symbol for <b>iron<\/b>?", "o": ["Fe", "Cr", "F", "I"], "a": 0, "w": "Iron has the symbol Fe. The symbol comes from its Latin name, ferrum.", "sec": "TM"}, {"q": "What type of element is <b>arsenic (As)<\/b>?", "o": ["Metal", "Transition metal", "Semimetal (metalloid)", "Nonmetal"], "a": 2, "w": "Arsenic (As) is a semimetal (metalloid).", "sec": "SM"}, {"q": "What type of element is <b>nitrogen (N)<\/b>?", "o": ["Metal", "Transition metal", "Semimetal (metalloid)", "Nonmetal"], "a": 3, "w": "Nitrogen (N) is a nonmetal. It exists as a diatomic molecule, N₂.", "sec": "NM"}, {"q": "What type of element is <b>neon (Ne)<\/b>?", "o": ["Metal", "Transition metal", "Semimetal (metalloid)", "Nonmetal"], "a": 3, "w": "Neon (Ne) is a nonmetal. Family: noble gas (Group 8A).", "sec": "NM"}, {"q": "Which element has the symbol <b>Cu<\/b>?", "o": ["chromium", "strontium", "copper", "cesium"], "a": 2, "w": "Copper has the symbol Cu. The symbol comes from its Latin name, cuprum.", "sec": "TM"}, {"q": "What type of element is <b>palladium (Pd)<\/b>?", "o": ["Metal", "Transition metal", "Semimetal (metalloid)", "Nonmetal"], "a": 1, "w": "Palladium (Pd) is a transition metal.", "sec": "TM"}, {"q": "Which of these elements is a <b>nonmetal<\/b>?", "o": ["antimony", "hydrogen", "zinc", "calcium"], "a": 1, "w": "Hydrogen (H) (H) sits in Group 1A but is a nonmetal. It exists as a diatomic molecule, H₂.", "sec": "NM"}, {"q": "Which element has the symbol <b>Xe<\/b>?", "o": ["xenon", "zinc", "beryllium", "krypton"], "a": 0, "w": "Xenon has the symbol Xe.", "sec": "NM"}, {"q": "Which element has the symbol <b>Sn<\/b>?", "o": ["strontium", "silicon", "arsenic", "tin"], "a": 3, "w": "Tin has the symbol Sn. The symbol comes from its Latin name, stannum.", "sec": "M"}, {"q": "Which of these elements is a <b>metal<\/b>? (not a transition metal)", "o": ["arsenic", "chlorine", "cesium", "carbon"], "a": 2, "w": "Cesium (Cs) is a metal. Family: alkali metal (Group 1A).", "sec": "M"}, {"q": "What is the symbol for <b>boron<\/b>?", "o": ["Cr", "Br", "Ba", "B"], "a": 3, "w": "Boron has the symbol B.", "sec": "SM"}, {"q": "What is the symbol for <b>magnesium<\/b>?", "o": ["Mn", "Mg", "B", "Hg"], "a": 1, "w": "Magnesium has the symbol Mg.", "sec": "M"}, {"q": "Which of these elements is a <b>transition metal<\/b>?", "o": ["beryllium", "fluorine", "platinum", "silicon"], "a": 2, "w": "Platinum (Pt) is a transition metal.", "sec": "TM"}, {"q": "Which of these elements is a <b>transition metal<\/b>?", "o": ["uranium", "gold", "xenon", "antimony"], "a": 1, "w": "Gold (Au) is a transition metal.", "sec": "TM"}]], "figs": {}, "img": {}}</script>
+
+<script>
+(function(){
+'use strict';
+var D=JSON.parse(document.getElementById('gdata').textContent);
+var LS={get:function(k,d){try{var v=window.localStorage.getItem('chempt_'+k);return v===null?d:JSON.parse(v);}catch(e){return d;}},set:function(k,v){try{window.localStorage.setItem('chempt_'+k,JSON.stringify(v));}catch(e){}}};
+var KNOWN=LS.get('known',{});var BEST=LS.get('best',{});
+var S={tab:'cards',filter:'all',mode:'a',idx:0,flip:false,hideKnown:false,order:null,test:null,tsel:{},tdone:false};
+var app=document.getElementById('app');
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function save(){LS.set('known',KNOWN);LS.set('best',BEST);}
+function secById(id){for(var i=0;i<D.sections.length;i++)if(D.sections[i].id===id)return D.sections[i];return null;}
+function qHTML(q,id,num){
+  var out='<div class="q" data-qid="'+id+'"><div class="qt">'+num+'. '+q.q+'</div><div class="opts">';
+  for(var i=0;i<q.o.length;i++){
+    var cls='opt',dis='';
+    if(S.tdone){dis=' disabled';if(i===q.a)cls+=' right';else if(S.tsel[id]===i)cls+=' wrong';}
+    else if(S.tsel[id]===i)cls+=' sel';
+    out+='<button class="'+cls+'" data-act="tsel" data-qid="'+id+'" data-i="'+i+'"'+dis+'>'+q.o[i]+'</button>';
+  }
+  out+='</div>';
+  var show=false,msg='';
+  if(S.tdone){show=true;var ok=S.tsel[id]===q.a;msg=(S.tsel[id]===undefined?'<b>Not answered.</b> ':ok?'<b>Correct.</b> ':'<b>Not quite.</b> ')+q.w;}
+  out+='<div class="why'+(show?' show':'')+'">'+msg+'</div></div>';
+  return out;
+}
+function getCards(){
+  var out=[];
+  D.elements.forEach(function(e){if(S.filter==='all'||e.t===S.filter){
+    var info='<div class="big">'+e.s+'</div><div class="def">'+e.tw+'</div>'+(e.fam?'<div class="sub">'+e.fam+'</div>':'')+(e.dia?'<div class="sub">Diatomic element: '+e.dia+'</div>':'');
+    var info2='<div class="big">'+e.n+'</div><div class="def">'+e.tw+'</div>'+(e.fam?'<div class="sub">'+e.fam+'</div>':'')+(e.dia?'<div class="sub">Diatomic element: '+e.dia+'</div>':'');
+    out.push({id:'e:'+e.s,sec:e.t,f:'<div class="big">'+e.n+'</div><div class="sub">symbol + type?</div>',b:info,f2:'<div class="big">'+e.s+'</div><div class="sub">name + type?</div>',b2:info2});}});
+  if(S.hideKnown)out=out.filter(function(c){return !KNOWN[c.id];});
+  return out;
+}
+function renderCards(){
+  var cards=getCards();
+  var all=0,kn=0;var tmp=S.hideKnown;S.hideKnown=false;var full=getCards();S.hideKnown=tmp;full.forEach(function(c){all++;if(KNOWN[c.id])kn++;});
+  if(!S.order||S.order.length!==cards.length||S.order._k!==S.filter+S.hideKnown){S.order=cards.map(function(c,i){return i;});S.order._k=S.filter+S.hideKnown;if(S.idx>=cards.length)S.idx=0;}
+  var h='<h2>Flashcards: symbols &amp; types</h2><div class="row"><select data-act="filter" id="filt">';
+  [['all','All 46 elements']].concat(D.sections.map(function(s){return [s.id,s.title];})).forEach(function(o){h+='<option value="'+o[0]+'"'+(S.filter===o[0]?' selected':'')+'>'+o[1]+'</option>';});
+  h+='</select><button class="chip" data-act="mode">'+(S.mode==='a'?'Name first':'Symbol first')+' ⇄</button>';
+  h+='<button class="chip" data-act="shuffle">Shuffle</button><label class="chip"><input type="checkbox" data-act="hideknown"'+(S.hideKnown?' checked':'')+'> hide known</label></div>';
+  h+='<p class="note">Known: '+kn+' / '+all+' in this selection</p>';
+  if(!cards.length){h+='<div class="info">No cards to show here. Change the filter or uncheck "hide known".</div>';app.innerHTML=h;S._cards=[];return;}
+  if(S.idx>=cards.length)S.idx=0;
+  var c=cards[S.order[S.idx]];
+  var front=S.mode==='a'?c.f:c.f2,back=S.mode==='a'?c.b:c.b2;
+  h+='<div class="stage"><div class="card'+(S.flip?' back':'')+'" data-act="flip" role="button" tabindex="0">'+(S.flip?back:front)+'</div></div>';
+  h+='<div class="row" style="justify-content:center"><button class="btn alt" data-act="prev">← Prev</button><span>'+(S.idx+1)+' / '+cards.length+'</span><button class="btn alt" data-act="next">Next →</button></div>';
+  h+='<div class="row" style="justify-content:center"><button class="btn'+(KNOWN[c.id]?' alt':'')+'" data-act="known" data-id="'+c.id+'">'+(KNOWN[c.id]?'✓ Marked known (tap to undo)':'I know this one')+'</button></div>';
+  app.innerHTML=h;S._cards=cards;
+}
+function renderTests(){
+  var h='<h2>Practice tests</h2>';
+  if(S.test===null){
+    h+='<p class="note">Three 20-question tests with no overlapping questions. Each question asks for a symbol, a name, or a type. Pick answers, then submit to see your score by type and explanations.</p>';
+    D.tests.forEach(function(t,i){h+='<div class="lesson"><h3>Practice test '+(i+1)+'</h3><p>20 questions · '+(BEST[i]!==undefined?'Best score: '+BEST[i]+' / 20':'Not taken yet')+'</p><button class="btn" data-act="starttest" data-id="'+i+'">'+(BEST[i]!==undefined?'Retake':'Start')+'</button></div>';});
+    app.innerHTML=h;return;
+  }
+  var t=D.tests[S.test];
+  h+='<h3>Practice test '+(S.test+1)+'</h3>';
+  t.forEach(function(q,i){h+=qHTML(q,'t'+S.test+':'+i,i+1);});
+  if(!S.tdone){var n=Object.keys(S.tsel).length;h+='<div class="row"><button class="btn" data-act="submit">Submit ('+n+' / 20 answered)</button><button class="btn alt" data-act="exittest">Back</button></div>';}
+  else{
+    var ok=0,sec={};t.forEach(function(q,i){var id='t'+S.test+':'+i;sec[q.sec]=sec[q.sec]||{ok:0,n:0};sec[q.sec].n++;if(S.tsel[id]===q.a){ok++;sec[q.sec].ok++;}});
+    var r='<div class="lesson"><h3>Your score: '+ok+' / 20 ('+Math.round(ok*5)+'%)</h3><div class="resbar"><i style="width:'+(ok*5)+'%"></i></div>';
+    D.sections.forEach(function(s){if(sec[s.id]){r+='<div class="row"><span>'+s.title+': <b>'+sec[s.id].ok+' / '+sec[s.id].n+'</b></span>'+(sec[s.id].ok<sec[s.id].n?'<button class="btn alt" data-act="gosec" data-id="'+s.id+'">Review these flashcards</button>':'<span>✓</span>')+'</div>';}});
+    r+='<div class="row"><button class="btn" data-act="starttest" data-id="'+S.test+'">Retake</button><button class="btn alt" data-act="exittest">All tests</button></div></div>';
+    h=h.replace('<h3>Practice test '+(S.test+1)+'</h3>','<h3>Practice test '+(S.test+1)+'</h3>'+r);
+  }
+  app.innerHTML=h;
+}
+function render(){
+  var tabs=[['cards','Flashcards'],['tests','Practice tests']];
+  document.getElementById('nav').innerHTML=tabs.map(function(t){return '<button data-act="tab" data-id="'+t[0]+'" class="'+(S.tab===t[0]?'on':'')+'">'+t[1]+'</button>';}).join('');
+  if(S.tab==='cards')renderCards();else renderTests();
+}
+function toTop(){window.scrollTo(0,0);}
+document.addEventListener('click',function(ev){
+  var t=ev.target.closest('[data-act]');if(!t)return;
+  var act=t.getAttribute('data-act');
+  if(act==='filter'||act==='hideknown')return;
+  var id=t.getAttribute('data-id');
+  switch(act){
+    case 'tab':S.tab=id;if(id==='tests'){S.test=null;S.tdone=false;}render();toTop();break;
+    case 'gosec':S.tab='cards';S.filter=id;S.idx=0;S.flip=false;S.order=null;render();toTop();break;
+    case 'mode':S.mode=S.mode==='a'?'b':'a';S.flip=false;render();break;
+    case 'shuffle':{var cs=getCards();S.order=shuffle(cs.map(function(c,i){return i;}));S.order._k=S.filter+S.hideKnown;S.idx=0;S.flip=false;renderCards();break;}
+    case 'flip':S.flip=!S.flip;renderCards();break;
+    case 'next':S.idx=(S.idx+1)%S._cards.length;S.flip=false;renderCards();break;
+    case 'prev':S.idx=(S.idx-1+S._cards.length)%S._cards.length;S.flip=false;renderCards();break;
+    case 'known':{if(KNOWN[id])delete KNOWN[id];else KNOWN[id]=1;save();renderCards();break;}
+    case 'starttest':S.test=parseInt(id,10);S.tsel={};S.tdone=false;renderTests();toTop();break;
+    case 'exittest':S.test=null;S.tdone=false;renderTests();toTop();break;
+    case 'tsel':{if(S.tdone)break;var tq=t.getAttribute('data-qid');S.tsel[tq]=parseInt(t.getAttribute('data-i'),10);
+      var bx=t.closest('.q').querySelectorAll('.opt');for(var m=0;m<bx.length;m++)bx[m].classList.toggle('sel',m===S.tsel[tq]);
+      var sb=document.querySelector('[data-act="submit"]');if(sb)sb.textContent='Submit ('+Object.keys(S.tsel).length+' / 20 answered)';break;}
+    case 'submit':{var tt=D.tests[S.test];var okc=0;tt.forEach(function(q,i){if(S.tsel['t'+S.test+':'+i]===q.a)okc++;});
+      S.tdone=true;if(BEST[S.test]===undefined||okc>BEST[S.test])BEST[S.test]=okc;save();renderTests();toTop();break;}
+  }
+});
+document.addEventListener('change',function(ev){
+  var t=ev.target;var act=t.getAttribute&&t.getAttribute('data-act');
+  if(act==='filter'){S.filter=t.value;S.idx=0;S.flip=false;S.order=null;renderCards();}
+  else if(act==='hideknown'){S.hideKnown=t.checked;S.idx=0;S.flip=false;S.order=null;renderCards();}
+});
+document.addEventListener('keydown',function(ev){
+  if(S.tab==='cards'&&S._cards&&S._cards.length&&ev.target.tagName!=='SELECT'){
+    if(ev.key==='ArrowRight'){S.idx=(S.idx+1)%S._cards.length;S.flip=false;renderCards();}
+    else if(ev.key==='ArrowLeft'){S.idx=(S.idx-1+S._cards.length)%S._cards.length;S.flip=false;renderCards();}
+    else if(ev.key===' '&&ev.target.tagName!=='BUTTON'&&ev.target.tagName!=='INPUT'){ev.preventDefault();S.flip=!S.flip;renderCards();}
+  }
+});
+render();
+})();
+</script>
+</body>
+</html>
